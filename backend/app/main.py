@@ -34,7 +34,13 @@ async def lifespan(app):
     if os.getenv('SEED_DEMO','true').lower()=='true': demo_seed()
     yield
 app=FastAPI(title='NexusERP API',version='2.0.0',lifespan=lifespan)
-app.add_middleware(CORSMiddleware,allow_origins=os.getenv('CORS_ORIGINS','http://localhost:5173,http://127.0.0.1:5173').split(','),allow_methods=['*'],allow_headers=['*'])
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=list(set(allowed_origins)),
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 from fastapi import APIRouter
 api=APIRouter(prefix='/api/v1')
 @app.get('/health')
