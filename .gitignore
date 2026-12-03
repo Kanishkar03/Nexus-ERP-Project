@@ -1,13 +1,28 @@
-.env
-.env.local
-.venv/
+# Dependencies
 node_modules/
-dist/
-.vite/
+venv/
+.venv/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python cache
 __pycache__/
-.pytest_cache/
 *.pyc
+
+# Build files
+dist/
+build/
+
+# Local databases
+*.sqlite3
 *.db
-*.db-shm
-*.db-wal
+
+# System files
 .DS_Store
+Thumbs.db
+
+# Logs
+*.log
